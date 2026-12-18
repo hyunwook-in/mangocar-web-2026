@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>망고카 2026 웹 현황 분석 (GA4)</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --border:#e4e4e0;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececec;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
+  --other:#c4c4c4; --accent:#ec4647;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark; --bg:#111; --surface-1:#191919; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2a2a2a;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+    --other:#5a5a5a; --accent:#eb6263;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;}
+.viz-root{background:var(--bg);color:var(--text-primary);min-height:100vh;padding:40px 20px 80px}
+.wrap{max-width:1080px;margin:0 auto}
+header h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
+header p{margin:0;color:var(--text-secondary);font-size:14px}
+h2{font-size:20px;margin:48px 0 6px;letter-spacing:-.3px}
+h2 small{font-size:13px;color:var(--text-secondary);font-weight:400;margin-left:8px}
+.lead{color:var(--text-secondary);font-size:14px;margin:0 0 16px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.kpi .l{font-size:12px;color:var(--text-secondary)}
+.kpi .v{font-size:28px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.summary .card{margin:0}
+.summary h3{margin:0 0 6px;font-size:15px}
+.summary p{margin:0;font-size:14px;line-height:1.6;color:var(--text-primary)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--border);color:var(--text-secondary);margin-bottom:8px}
+.alert{border-left:4px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-secondary);margin:4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{fill:var(--text-secondary);font-size:12px;font-family:inherit}
+svg .lbl{fill:var(--text-primary);font-weight:600}
+svg .in{fill:#fff;font-weight:600;font-size:11px}
+ul.ins{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.7}
+ul.ins b{font-weight:600}
+details{margin-top:10px;font-size:13px}
+summary{cursor:pointer;color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text-secondary);font-weight:500}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;z-index:9;color:var(--text-primary)}
+.tip b{display:block;margin-bottom:2px}
+.note{font-size:12px;color:var(--text-secondary);margin-top:40px;line-height:1.7}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.summary,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+
+<header>
+  <h1>망고카(Mangocar) 2026 웹 현황</h1>
+  <p>GA4 · Looker Studio 리포트 「망고카_GA4 Overview」 기준 · 기간 2026.01.01 – 2026.12.17 · 작성일 2026.12.18</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">총 사용자</div><div class="v">480,101</div><div class="s">독일 봇 의심분 제외 시 약 36~37만</div></div>
+  <div class="kpi"><div class="l">세션수</div><div class="v">878,081</div><div class="s">사용자당 1.83회</div></div>
+  <div class="kpi"><div class="l">조회수</div><div class="v">6,432,059</div><div class="s">사용자당 13.4회</div></div>
+  <div class="kpi"><div class="l">최근 30일 사용자</div><div class="v">75,751</div><div class="s">11.18 – 12.17 · 모바일 79.8%</div></div>
+</div>
+
+<h2>핵심 요약</h2>
+<div class="summary">
+  <div class="card alert"><span class="tag">주의 · 데이터 품질</span><h3>8월 4–6일 독일발 비정상 트래픽 약 11만</h3>
+    <p>독일 사용자 116,644명 중 112,204명이 3분기, 그 대부분이 8월 4–6일 3일간 발생(일 UV 평소 ~2천 → 2.1만·5.3만·4.0만). 데스크톱 1920×1080·영어·연령 unknown에 몰려 있어 크롤러/봇으로 판단됩니다. 연간 1위 국가 '독일'은 실제 수요가 아닙니다.</p></div>
+  <div class="card"><span class="tag">성장 · 국가</span><h3>4분기 알제리 급부상 — 현재 1위 시장</h3>
+    <p>알제리는 1–3분기 분기당 400–550명 수준이었으나 4분기 64,405명(4분기 사용자의 42%)으로 폭증. 최근 30일에도 1위(42%)로 지속되고 있어 일회성이 아닌 유입 채널 변화로 보입니다. 프랑스어·아랍어, 안드로이드 360×800 해상도가 함께 급증했습니다.</p></div>
+  <div class="card"><span class="tag">안정 · 핵심 시장</span><h3>한국·알바니아·코소보는 꾸준히 성장</h3>
+    <p>한국은 1분기 4,981 → 2분기 24,776(5배)로 뛴 뒤 3–4만 명대를 유지하며 실질적 2위. 알바니아(1.1만→1.8만)·코소보(4.5천→1.1만)는 분기마다 증가한 발칸 핵심 시장입니다.</p></div>
+  <div class="card"><span class="tag">기기 · 요일</span><h3>모바일 중심으로 이동, 주중 고른 분포</h3>
+    <p>모바일 비중은 1분기 69% → 4분기 79%. 3분기 데스크톱 우위(61%)는 봇 영향입니다. 봇 기간을 빼면 요일 편차는 작고(주말 −10~20%), 4분기에는 금요일 하락폭이 작아 알제리(금·토 주말) 영향이 보입니다.</p></div>
+</div>
+
+<!-- QUARTERLY -->
+<h2>분기별 추이<small>총 사용자 · 독일(봇 의심) 분리</small></h2>
+<div class="card">
+  <div class="legend"><span><i style="background:var(--s1)"></i>독일 외 사용자</span><span><i style="background:var(--accent)"></i>독일(봇 의심)</span></div>
+  <div id="c-quarter"></div>
+  <ul class="ins">
+    <li>봇을 빼고 봐도 사용자는 <b>Q1 3.8만 → Q2 6.8만 → Q3 11.9만 → Q4 15.1만(12/17까지)</b>로 매 분기 성장했습니다.</li>
+    <li>사용자당 조회수는 Q1 28.0 → Q2 21.1 → Q3 9.0 → Q4 11.5로 하락. 상반기는 적은 수의 '헤비 유저'(딜러/바이어) 중심, 하반기는 신규·라이트 유입이 늘어난 구조입니다.</li>
+  </ul>
+  <details><summary>표로 보기</summary><table id="t-quarter"></table></details>
+</div>
+
+<!-- COUNTRY -->
+<h2>국가별 변화 · 점유율<small>분기별 총 사용자 기준</small></h2>
+<div class="card">
+  <div class="legend" id="lg-country"></div>
+  <div id="c-country"></div>
+  <ul class="ins">
+    <li><b>Q1</b> 알바니아 28% · 한국 12% · 코소보 11% — 발칸 중심의 작은 트래픽.</li>
+    <li><b>Q2</b> 한국 36%로 1위 전환(4,981 → 24,776). 도미니카공화국(2,773) 신규 등장.</li>
+    <li><b>Q3</b> 독일 49%(봇). 그 외로는 중남미 확대 — 도미니카공화국 12,948 · 과테말라 7,564 · 파라과이 6,856 · 칠레 2,322.</li>
+    <li><b>Q4</b> 알제리 42% · 한국 20% · 알바니아 12% · 코소보 7%. 중남미는 다시 축소(과테말라 553, 도미니카 상위권 이탈), 이집트(2,541)·리비아 등 북아프리카 동반 상승.</li>
+  </ul>
+  <details><summary>국가별 분기 사용자 표</summary><table id="t-country"></table></details>
+</div>
+
+<!-- LANGUAGE -->
+<h2>언어<small>분기별 사용자 점유율</small></h2>
+<div class="card">
+  <div class="legend" id="lg-lang"></div>
+  <div id="c-lang"></div>
+  <ul class="ins">
+    <li>연간 영어 48.9% · 한국어 19.0% · 스페인어 9.0% · 프랑스어 8.3% · 아랍어 8.2%.</li>
+    <li><b>알바니아·코소보 사용자는 대부분 영어 브라우저</b>를 씁니다(알바니아 국가 5.3만 vs 알바니아어 5.1천). 발칸 대상 페이지는 영어 우선이 맞습니다.</li>
+    <li><b>4분기 프랑스어(37,300)·아랍어(31,657)가 영어와 맞먹는 수준</b>으로 급증 — 알제리 유입과 일치. 프랑스어/아랍어 랜딩·상담 대응이 필요합니다.</li>
+    <li>3분기 스페인어 30,381은 도미니카·과테말라·파라과이 등 중남미 유입 반영.</li>
+  </ul>
+  <details><summary>표로 보기</summary><table id="t-lang"></table></details>
+</div>
+
+<!-- DEVICE -->
+<h2>기기<small>분기별 사용자 점유율</small></h2>
+<div class="card">
+  <div class="legend" id="lg-dev"></div>
+  <div id="c-dev"></div>
+  <ul class="ins">
+    <li>연간 모바일 58.5% · 데스크톱 41.2% · 태블릿 0.3% · 스마트TV 15명.</li>
+    <li>3분기 데스크톱 61%는 봇(1920×1080 데스크톱) 때문이며, 실제 사용자 기준으로는 <b>모바일 비중이 꾸준히 커지는 추세</b>입니다(최근 30일 79.8%).</li>
+    <li>태블릿은 0.3% 수준으로 별도 최적화 우선순위는 낮습니다.</li>
+  </ul>
+  <details><summary>표로 보기</summary><table id="t-dev"></table></details>
+</div>
+
+<!-- RESOLUTION -->
+<h2>화면 해상도<small>분기별 상위 해상도 사용자</small></h2>
+<div class="grid2">
+  <div class="card">
+    <div style="font-size:14px;font-weight:600;margin-bottom:6px">연간 상위 해상도</div>
+    <div id="c-res"></div>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:600;margin-bottom:6px">특이점</div>
+    <ul class="ins" style="margin-top:0">
+      <li><b>1920×1080 186,204명(38.8%)</b> — 이 중 3분기 144,266명이 봇 구간. 실제 데스크톱 표준 해상도로서는 분기당 약 2만 명 수준.</li>
+      <li><b>360×800</b> — 1~3분기엔 상위 10위 밖이었으나 4분기 20,460명으로 2위. 보급형 안드로이드(갤럭시 A 계열) 해상도로, 알제리 유입과 일치합니다. 저사양 기기 기준의 로딩 속도·이미지 용량 점검이 필요합니다.</li>
+      <li><b>440×956 · 430×932 · 428×926</b> — 아이폰 Pro Max/Plus급. 상반기 모바일 상위권으로 한국 사용자와 연관됩니다.</li>
+      <li><b>2000×2000 · 1280×1200 · 800×600</b> — 1~2분기 상위권에 등장한 비정상 해상도로 자동화 트래픽 가능성이 높습니다(필터 권장).</li>
+    </ul>
+  </div>
+</div>
+<div class="card"><details open><summary>분기별 상위 해상도 표</summary><table id="t-res"></table></details></div>
+
+<!-- WEEKDAY -->
+<h2>요일별<small>분기별 요일 사용자 · 주간 평균 대비 지수(100 = 평균)</small></h2>
+<div class="card">
+  <div class="legend" id="lg-wd"></div>
+  <div id="c-wd"></div>
+  <ul class="ins">
+    <li>연간 합계로는 <b>수요일(137,867)·목요일(123,802)·화요일(107,336)</b>이 높지만, 3분기 수·목·화(8/5·8/6·8/4) 봇 폭증 영향입니다.</li>
+    <li>봇이 없는 Q1·Q2·Q4는 <b>평일 고르게, 주말(토·일) 10~20% 낮은</b> 전형적 B2B 패턴. Q2는 금요일이 최고.</li>
+    <li>Q4는 요일 편차가 가장 작고 금요일 하락이 미미 — 주말이 금·토인 알제리 비중 증가 효과로 보입니다. 마케팅·상담 인력은 주중 균등 배치가 적합합니다.</li>
+  </ul>
+  <details><summary>표로 보기</summary><table id="t-wd"></table></details>
+</div>
+
+<!-- AUG -->
+<h2>8월 일별 사용자<small>봇 의심 구간 확인</small></h2>
+<div class="card">
+  <div id="c-aug"></div>
+  <ul class="ins">
+    <li>8월 일평균 약 2천 명 → <b>8/4 20,609 · 8/5 52,883 · 8/6 39,504</b>. 3일간 약 11만 명이 추가 유입되고 바로 정상화.</li>
+    <li>권장: GA4 데이터 필터/내부 트래픽 정의 또는 Looker Studio 필터로 해당 구간(독일·1920×1080·데스크톱)을 제외한 '정제 지표'를 별도로 운영.</li>
+  </ul>
+</div>
+
+<h2>성별 · 연령<small>참고</small></h2>
+<div class="card">
+  <ul class="ins" style="margin-top:0">
+    <li>연령 데이터의 <b>88.9%가 unknown</b> — Google 신호 데이터 수집 범위가 좁아 인구통계 판단 근거로 쓰기 어렵습니다.</li>
+    <li>식별된 범위에서는 남성 71.5% / 여성 28.5%, 25–34세 &gt; 35–44세 &gt; 45–54세 순.</li>
+  </ul>
+</div>
+
+<p class="note">출처: Looker Studio 「망고카_GA4 Overview」 Overview·Detail(국가) 페이지, 기간 필터를 분기별(Q1 1/1–3/31, Q2 4/1–6/30, Q3 7/1–9/30, Q4 10/1–12/17)로 바꿔 수치를 읽었습니다. 분기별 사용자는 고유 사용자 수라 분기 합계가 연간 합계와 같지 않습니다. 국가 표의 '–'는 해당 분기 상위 18위 밖. 기기·해상도 사용자 합은 한 사용자가 여러 기기를 쓰면 중복 집계됩니다. '봇 의심'은 국가·기기·해상도·날짜 패턴에 근거한 추정입니다.</p>
+</div></div>
+
+<div class="tip" id="tip"></div>
+<script>
+const Q=['Q1','Q2','Q3','Q4'];
+const fmt=n=>n==null?'–':n.toLocaleString('ko-KR');
+const css=v=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n}
+function txt(parent,x,y,s,attrs={}){const t=el('text',Object.assign({x,y},attrs),parent);t.textContent=s;return t}
+function legend(id,series){document.getElementById(id).innerHTML=series.map(s=>`<span><i style="background:var(${s.c})"></i>${s.n}</span>`).join('')}
+function table(id,head,rows){document.getElementById(id).innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td>${c==null?'–':typeof c==='number'?fmt(c):c}</td>`).join('')+'</tr>').join('')}
+
+/* Rounded-end rect path: round only the end away from baseline (horizontal: right end) */
+function hbarPath(x,y,w,h,r){r=Math.min(r,w/2,h/2);if(w<=0)return'';return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`}
+function vbarPath(x,y,w,h,r){r=Math.min(r,w/2,h);if(h<=0)return'';return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+
+/* 100% stacked horizontal bars: rows = periods */
+function stack100(id,rows,series,labels){
+  const host=document.getElementById(id);host.innerHTML='';
+  const W=host.clientWidth||900,L=52,R=22,rowH=34,gap=14,H=rows.length*(rowH+gap)+20;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},host);
+  const pw=W-L-R;
+  [0,25,50,75,100].forEach(p=>{const x=L+pw*p/100;el('line',{x1:x,x2:x,y1:0,y2:H-20,stroke:css('--grid')},svg);txt(svg,x,H-4,p+'%',{'text-anchor':'middle'})});
+  rows.forEach((row,ri)=>{
+    const y=ri*(rowH+gap)+4,tot=row.reduce((a,b)=>a+(b||0),0);
+    txt(svg,0,y+rowH/2+4,labels[ri],{class:'lbl'});
+    let x=L;
+    row.forEach((v,si)=>{
+      if(!v)return;const w=pw*v/tot;const seg=Math.max(w-2,0);
+      const last=si===row.length-1||row.slice(si+1).every(z=>!z);
+      const r=last?el('path',{d:hbarPath(x,y,seg,rowH,4),fill:`var(${series[si].c})`},svg):el('rect',{x,y,width:seg,height:rowH,fill:`var(${series[si].c})`},svg);
+      if(w>44)txt(svg,x+6,y+rowH/2+4,Math.round(v/tot*100)+'%',{class:'in'});
+      const hit=el('rect',{x,y:y-4,width:Math.max(w,6),height:rowH+8,fill:'transparent'},svg);
+      hit.addEventListener('mousemove',e=>showTip(e,`<b>${labels[ri]} · ${series[si].n}</b>${fmt(v)}명 · ${(v/tot*100).toFixed(1)}%`));
+      hit.addEventListener('mouseleave',hideTip);
+      x+=w;
+    });
+  });
+}
+
+/* Horizontal bar list */
+function hbars(id,items,color){
+  const host=document.getElementById(id);host.innerHTML='';
+  const W=host.clientWidth||480,L=84,R=64,rh=22,g=8,H=items.length*(rh+g);
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},host);
+  const max=Math.max(...items.map(i=>i.v)),pw=W-L-R;
+  items.forEach((it,i)=>{const y=i*(rh+g);const w=pw*it.v/max;
+    txt(svg,0,y+rh/2+4,it.n,{class:'lbl'});
+    el('path',{d:hbarPath(L,y,w,rh,4),fill:`var(${it.c||color})`},svg);
+    txt(svg,L+w+6,y+rh/2+4,fmt(it.v));
+    const hit=el('rect',{x:0,y,width:W,height:rh,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>showTip(e,`<b>${it.n}</b>${fmt(it.v)}명${it.t?'<br>'+it.t:''}`));hit.addEventListener('mouseleave',hideTip);
+  });
+}
+
+/* ---------- DATA ---------- */
+// Quarterly totals
+const qUsers=[40133,69483,230787,152066], qViews=[1124425,1468522,2085302,1753810], qSess=[109331,167966,350322,271251];
+const de=[2278,1574,112204,1274];
+(function(){
+  const host=document.getElementById('c-quarter');const W=host.clientWidth||900,H=260,L=56,B=28,T=24;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},host);
+  const max=250000,ph=H-B-T,pw=W-L-10,bw=Math.min(90,pw/4*0.5);
+  [0,50000,100000,150000,200000,250000].forEach(v=>{const y=T+ph-ph*v/max;el('line',{x1:L,x2:W-10,y1:y,y2:y,stroke:css('--grid')},svg);txt(svg,L-8,y+4,v/10000+'만',{'text-anchor':'end'})});
+  Q.forEach((q,i)=>{const cx=L+pw*(i+.5)/4,x=cx-bw/2;const rest=qUsers[i]-de[i];
+    const h1=ph*rest/max,h2=ph*de[i]/max;const y1=T+ph-h1;
+    el('rect',{x,y:y1,width:bw,height:h1,fill:'var(--s1)'},svg);
+    el('path',{d:vbarPath(x,y1-h2,bw,Math.max(h2-2,0),4),fill:'var(--accent)'},svg);
+    txt(svg,cx,T+ph-h1-h2-8,fmt(qUsers[i]),{'text-anchor':'middle',class:'lbl'});
+    txt(svg,cx,H-8,q+(i===3?' (~12/17)':''),{'text-anchor':'middle'});
+    const hit=el('rect',{x:x-20,y:T,width:bw+40,height:ph,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>showTip(e,`<b>${q}</b>총 사용자 ${fmt(qUsers[i])}<br>독일 ${fmt(de[i])} · 그 외 ${fmt(rest)}<br>세션 ${fmt(qSess[i])} · 조회 ${fmt(qViews[i])}`));hit.addEventListener('mouseleave',hideTip);
+  });
+})();
+table('t-quarter',['분기','총 사용자','독일','독일 제외','세션수','조회수','조회/사용자'],Q.map((q,i)=>[q,qUsers[i],de[i],qUsers[i]-de[i],qSess[i],qViews[i],(qViews[i]/qUsers[i]).toFixed(1)]));
+
+// Country
+const ctry={ 'Germany 독일':[2278,1574,112204,1274],'South Korea 한국':[4981,24776,39231,31121],'Algeria 알제리':[374,527,546,64405],'Albania 알바니아':[11217,11055,16207,17937],'Kosovo 코소보':[4536,5478,6605,10692]};
+const cSeries=[{n:'독일',c:'--s8'},{n:'한국',c:'--s1'},{n:'알제리',c:'--s6'},{n:'알바니아',c:'--s2'},{n:'코소보',c:'--s7'},{n:'기타',c:'--other'}];
+legend('lg-country',cSeries);
+const cv=Object.values(ctry);
+stack100('c-country',Q.map((q,i)=>{const top=cv.map(a=>a[i]);return [...top,qUsers[i]-top.reduce((a,b)=>a+b,0)]}),cSeries,Q);
+const ctab=[['독일',2278,1574,112204,1274,116644],['한국',4981,24776,39231,31121,97093],['알제리',374,527,546,64405,65670],['알바니아',11217,11055,16207,17937,52998],['코소보',4536,5478,6605,10692,25974],['도미니카공화국',null,2773,12948,null,16011],['미국',2605,3042,3989,3076,12688],['과테말라',1404,2412,7564,553,11419],['파라과이',null,533,6856,3057,10337],['사우디아라비아',936,1785,2054,1741,6376],['아제르바이잔',963,1533,2042,1556,5823],['이집트',351,567,922,2541,4257],['불가리아',801,919,1178,1281,3842],['칠레',null,null,2322,578,3351],['영국',715,725,779,592,2726],['스웨덴',524,734,853,574,2652]];
+table('t-country',['국가','Q1','Q2','Q3','Q4','연간','연간 점유율'],ctab.map(r=>[...r,(r[5]/480101*100).toFixed(1)+'%']));
+
+// Language
+const lSeries=[{n:'영어',c:'--s1'},{n:'한국어',c:'--s2'},{n:'스페인어',c:'--s3'},{n:'프랑스어',c:'--s7'},{n:'아랍어',c:'--s6'},{n:'기타',c:'--other'}];
+legend('lg-lang',lSeries);
+const lang=[[24631,4202,1956,801,1481,7090],[28639,23413,6298,956,3005,7174],[145952,37828,30381,1033,3440,9216],[39562,27878,5483,37300,31657,9519]];
+stack100('c-lang',lang,lSeries,Q);
+table('t-lang',['분기','영어','한국어','스페인어','프랑스어','아랍어','기타'],lang.map((r,i)=>[Q[i],...r]).concat([['연간',233440,90530,43188,39825,39214,31374]]));
+
+// Device
+const dSeries=[{n:'모바일',c:'--s1'},{n:'데스크톱',c:'--s2'},{n:'태블릿',c:'--s3'}];
+legend('lg-dev',dSeries);
+const dev=[[48375,21009,343],[64645,43624,492],[108423,169772,653],[167948,42942,824]];
+stack100('c-dev',dev,dSeries,Q);
+table('t-dev',['분기','모바일','데스크톱','태블릿','모바일 비중'],dev.map((r,i)=>[Q[i],...r,(r[0]/(r[0]+r[1]+r[2])*100).toFixed(1)+'%']).concat([['연간',373341,262860,2226,'58.5%']]));
+
+// Resolution
+hbars('c-res',[{n:'1920×1080',v:186204,c:'--s2',t:'Q3 봇 구간 144,266 포함'},{n:'440×956',v:24803},{n:'360×800',v:24671,c:'--s6',t:'Q4에 20,460 집중 (알제리)'},{n:'390×844',v:18797},{n:'430×932',v:18382},{n:'384×832',v:16028},{n:'428×926',v:14232},{n:'393×852',v:11968},{n:'412×915',v:8916}],'--s1');
+const res=[['1920×1080',2877,18872,144266,21772],['360×800',null,null,null,20460],['440×956',3635,4948,8489,8507],['430×932',3539,3834,6536,5076],['390×844',2814,3315,6456,6459],['384×832',1753,2495,5326,7516],['428×926',2449,2847,5584,null],['393×852',2365,2459,3859,3741],['360×806',null,null,null,5955],['2000×2000',1747,1865,null,null],['1280×1200',2177,null,null,null],['800×600',null,3438,null,null]];
+table('t-res',['해상도','Q1','Q2','Q3','Q4'],res);
+
+// Weekday (Mon..Sun)
+const D=['월','화','수','목','금','토','일'];
+const wd={Q1:[11161,11338,10339,10609,10672,8884,9038],Q2:[17576,17719,16911,17823,18369,14488,13442],Q3:[26545,45884,79713,63980,26444,23926,22154],Q4:[32248,33627,32297,32808,30800,28938,28463]};
+const wSeries=[{n:'Q1',c:'--s1'},{n:'Q2',c:'--s2'},{n:'Q4',c:'--s3'},{n:'Q3 (봇 포함)',c:'--other'}];
+legend('lg-wd',wSeries);
+(function(){
+  const host=document.getElementById('c-wd');const W=host.clientWidth||900,H=280,L=40,B=26,T=14;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},host);
+  const ph=H-B-T,pw=W-L-90,min=60,max=220;
+  const y=v=>T+ph-ph*(v-min)/(max-min);
+  [60,80,100,140,180,220].forEach(v=>{el('line',{x1:L,x2:L+pw,y1:y(v),y2:y(v),stroke:css('--grid'),'stroke-dasharray':v===100?'4 3':''},svg);txt(svg,L-6,y(v)+4,v,{'text-anchor':'end'})});
+  const xs=D.map((d,i)=>L+pw*(i+.5)/7);D.forEach((d,i)=>txt(svg,xs[i],H-6,d,{'text-anchor':'middle'}));
+  const keys=[['Q1','--s1'],['Q2','--s2'],['Q4','--s3'],['Q3','--other']];
+  const idx={};keys.forEach(([k])=>{const a=wd[k],avg=a.reduce((p,c)=>p+c,0)/7;idx[k]=a.map(v=>v/avg*100)});
+  keys.slice().reverse().forEach(([k,c])=>{
+    el('polyline',{points:idx[k].map((v,i)=>xs[i]+','+y(Math.min(v,max))).join(' '),fill:'none',stroke:`var(${c})`,'stroke-width':2},svg);
+    idx[k].forEach((v,i)=>el('circle',{cx:xs[i],cy:y(Math.min(v,max)),r:4,fill:`var(${c})`,stroke:css('--surface-1'),'stroke-width':2},svg));
+    if(k==='Q3')txt(svg,xs[2]+10,y(idx[k][2])+4,'Q3: 8/4–6 봇 유입',{class:'lbl'});
+  });
+  const cross=el('line',{y1:T,y2:T+ph,stroke:css('--text-secondary'),'stroke-width':1,opacity:0},svg);
+  D.forEach((d,i)=>{const hit=el('rect',{x:xs[i]-pw/14,y:T,width:pw/7,height:ph,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>{cross.setAttribute('x1',xs[i]);cross.setAttribute('x2',xs[i]);cross.setAttribute('opacity',.4);
+      showTip(e,`<b>${d}요일</b>`+keys.map(([k])=>`${k}: ${fmt(wd[k][i])}명 (지수 ${Math.round(idx[k][i])})`).join('<br>'))});
+    hit.addEventListener('mouseleave',()=>{cross.setAttribute('opacity',0);hideTip()});
+  });
+})();
+table('t-wd',['분기',...D],Object.entries(wd).map(([k,v])=>[k,...v]).concat([['연간',86371,107336,137867,123802,85180,75722,72693]]));
+
+// August daily
+(function(){
+  const uv=[1718,1793,1945,20609,52883,39504,1984,1670,1719,2121,2080,1952,1896,2040,1775,2051,1655,1913,2764,2199,2403,1796,1694,2013,1950,2631,2071,2433,2809,1584,2375];
+  const host=document.getElementById('c-aug');const W=host.clientWidth||900,H=220,L=48,B=24,T=16;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},host);
+  const ph=H-B-T,pw=W-L-10,max=60000,bw=pw/31*0.62;
+  [0,20000,40000,60000].forEach(v=>{const y=T+ph-ph*v/max;el('line',{x1:L,x2:W-10,y1:y,y2:y,stroke:css('--grid')},svg);txt(svg,L-6,y+4,v/10000+'만',{'text-anchor':'end'})});
+  uv.forEach((v,i)=>{const cx=L+pw*(i+.5)/31,h=ph*v/max,spike=v>10000;
+    el('path',{d:vbarPath(cx-bw/2,T+ph-h,bw,h,3),fill:spike?'var(--accent)':'var(--s1)'},svg);
+    if(spike)txt(svg,cx,T+ph-h-6,fmt(v),{'text-anchor':'middle',class:'lbl'});
+    if(i%5===0||spike)txt(svg,cx,H-6,(i+1)+'일',{'text-anchor':'middle'});
+    const hit=el('rect',{x:cx-pw/62,y:T,width:pw/31,height:ph,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>showTip(e,`<b>8월 ${i+1}일</b>UV ${fmt(v)}`));hit.addEventListener('mouseleave',hideTip);
+  });
+})();
+
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>location.reload(),400)});
+</script>
+</body>
+</html>
